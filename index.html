@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Competitive Intelligence Addendum</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--pri:#3c4b55;--acc:#cf5736;--bg:#f0f4f7;--wh:#ffffff;--lg:#e2e8ed;--mg:#8a9baa;--dk:#2a353d;
+--gn:#3a8a6a;--rd:#c0392b;--am:#d4880f;
+--la:rgba(207,87,54,.08);--lgn:rgba(58,138,106,.08);--lrd:rgba(192,57,43,.08);--lam:rgba(212,136,15,.08);
+}
+body{font-family:'Montserrat','Inter',system-ui,sans-serif;background:var(--bg);color:var(--dk)}
+.top-nav{display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:var(--wh);border-bottom:1px solid var(--lg);position:sticky;top:0;z-index:10}
+.top-nav .tabs{display:flex}
+.top-nav button{padding:12px 16px;font-size:10px;font-weight:600;letter-spacing:.8px;color:var(--mg);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:inherit}
+.top-nav button.active{font-weight:700;color:var(--acc);border-bottom-color:var(--acc)}
+.top-nav .counter{font-size:11px;color:var(--mg);font-weight:600}
+.slide-wrap{max-width:960px;margin:0 auto;padding:20px 20px 0}
+.slide-card{background:var(--wh);border-radius:12px;box-shadow:0 2px 24px rgba(0,0,0,.06);overflow:hidden;height:780px;position:relative}
+.slide{display:none;height:100%;flex-direction:column}
+.slide.active{display:flex}
+.bot-nav{display:flex;align-items:center;justify-content:space-between;padding:16px 0 24px;max-width:640px;margin:0 auto}
+.bot-nav button{padding:8px 22px;font-size:10px;font-weight:600;letter-spacing:.5px;border-radius:6px;cursor:pointer;font-family:inherit;border:1px solid var(--lg)}
+.bot-nav .prev{background:var(--wh);color:var(--pri)}
+.bot-nav .prev:disabled{background:transparent;color:var(--lg);cursor:default}
+.bot-nav .next{background:var(--acc);color:var(--wh);border-color:var(--acc)}
+.bot-nav .next:disabled{background:transparent;color:var(--lg);border-color:var(--lg);cursor:default}
+.dots{display:flex;gap:6px;align-items:center}
+.dots span{width:8px;height:8px;border-radius:4px;background:var(--lg);cursor:pointer;transition:width .2s}
+.dots span.active{width:20px;background:var(--acc)}
+/* Slide internals */
+.sp{padding:48px 56px;height:100%;display:flex;flex-direction:column}
+.sl{font-size:11px;font-weight:700;letter-spacing:2.5px;color:var(--acc);text-transform:uppercase;margin-bottom:10px}
+.sh{font-size:26px;font-weight:800;color:var(--pri);line-height:1.2;margin-bottom:6px}
+.ss{font-size:12.5px;color:var(--mg);line-height:1.5;margin-bottom:20px}
+.sb{margin-bottom:20px}
+.sf{flex:1;display:flex;flex-direction:column;min-height:0}
+.card{background:var(--wh);border:1px solid var(--lg);border-radius:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;flex:1}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px}
+.g3m{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.tag{font-size:9.5px;font-weight:700;padding:6px 14px;border-radius:5px;letter-spacing:1px;white-space:nowrap;color:var(--wh)}
+.bar-track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;min-width:3px}
+.dark-box{background:var(--pri);border-radius:10px;padding:20px 28px}
+.dark-box p{font-size:13px;color:rgba(255,255,255,.85);line-height:1.65;margin:0}
+.tbl{width:100%;font-size:11px;border-collapse:collapse}
+.tbl th{text-align:center;padding:6px 0;color:var(--mg);font-weight:600;font-size:10px;border-bottom:1px solid var(--lg)}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:5px 0;text-align:center;font-size:11px;border-bottom:1px solid var(--bg)}
+.tbl td:first-child{text-align:left}
+.quote{font-size:13px;color:var(--dk);line-height:1.6;margin-bottom:18px;padding-left:16px}
+</style>
+</head>
+<body>
+
+<div class="top-nav">
+  <div class="tabs" id="tabs"></div>
+  <div class="counter" id="counter"></div>
+</div>
+
+<div class="slide-wrap">
+  <div class="slide-card" id="slides">
+
+    <!-- SLIDE 0: COVER -->
+    <div class="slide" style="justify-content:center;align-items:center;text-align:center;padding:48px 60px">
+      <div style="font-size:12px;font-weight:700;letter-spacing:3.5px;color:var(--acc);text-transform:uppercase;margin-bottom:48px">Competitive Intelligence Report</div>
+      <h1 style="font-size:44px;font-weight:800;color:var(--pri);line-height:1.15">Competitive Intelligence</h1>
+      <h1 style="font-size:44px;font-weight:800;color:var(--acc);line-height:1.15;margin-top:4px">Addendum</h1>
+      <div style="width:56px;height:3px;background:var(--acc);margin:36px auto;border-radius:2px"></div>
+      <p style="font-size:16px;color:var(--mg);max-width:540px;line-height:1.75">Avoya's public perception audit, social media competitive landscape, and what competitor 5-star reviews reveal about the path to differentiation</p>
+      <div style="margin-top:64px;font-size:11px;color:var(--mg);letter-spacing:1.5px;opacity:.7">MARCH 2026 · PREPARED FOR SENIOR LEADERSHIP</div>
+    </div>
+
+    <!-- SLIDE 1: SUMMARY -->
+    <div class="slide sp">
+      <div class="sl">Executive Summary</div>
+      <div class="sh">Four findings leadership needs to know</div>
+      <div class="sb"></div>
+      <div class="g2">
+        <div style="background:var(--lrd);border:1px solid rgba(192,57,43,.12);border-radius:10px;padding:26px 28px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="font-size:26px;font-weight:800;color:var(--rd)">01</span><span style="font-size:14px;font-weight:700">We share competitors' worst flaws</span></div>
+          <p style="font-size:13px;color:var(--pri);line-height:1.7;opacity:.85;flex:1">All five pain points found in competitor 1-star reviews — post-booking abandonment, bait-and-switch, broken OBC promises, punitive cancellations, middleman friction — exist inside Avoya's own public reviews. We cannot attack competitors on these until we address them internally.</p>
+        </div>
+        <div style="background:var(--lgn);border:1px solid rgba(58,138,106,.12);border-radius:10px;padding:26px 28px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="font-size:26px;font-weight:800;color:var(--gn)">02</span><span style="font-size:14px;font-weight:700">Our best agents are our best asset</span></div>
+          <p style="font-size:13px;color:var(--pri);line-height:1.7;opacity:.85;flex:1">Avoya's 4.4★ Google rating (120 reviews) and Trustpilot praise center on 50+ named agents who generate fierce, multi-year loyalty. No competitor matches this depth of personal advocacy. The model works — the variance is what holds us back.</p>
+        </div>
+        <div style="background:var(--lam);border:1px solid rgba(212,136,15,.12);border-radius:10px;padding:26px 28px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="font-size:26px;font-weight:800;color:var(--am)">03</span><span style="font-size:14px;font-weight:700">Social media is an open field</span></div>
+          <p style="font-size:13px;color:var(--pri);line-height:1.7;opacity:.85;flex:1">Industry-wide engagement is near zero. Despite 223K Facebook followers, Avoya averages 5 reactions per post. But our editorial content strategy is already luxury-aligned while competitors post deal circulars. Nobody is putting advisors on camera — a massive gap we can own.</p>
+        </div>
+        <div style="background:var(--la);border:1px solid rgba(207,87,54,.12);border-radius:10px;padding:26px 28px;display:flex;flex-direction:column">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span style="font-size:26px;font-weight:800;color:var(--acc)">04</span><span style="font-size:14px;font-weight:700">Competitors win on price — lose on follow-through</span></div>
+          <p style="font-size:13px;color:var(--pri);line-height:1.7;opacity:.85;flex:1">5-star competitor reviews praise savings and agent rapport. But no competitor consistently delivers post-booking service, guaranteed perks, or luxury expertise. This is the white space where Avoya can differentiate — once the foundation is in place.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: REPUTATION -->
+    <div class="slide sp">
+      <div class="sl">Avoya Self-Audit</div>
+      <div class="sh">Our public reputation at a glance</div>
+      <div class="sb"></div>
+      <div class="g3" style="margin-bottom:24px">
+        <div class="card" style="padding:28px 24px;text-align:center">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--mg);text-transform:uppercase;margin-bottom:10px">Google</div>
+          <div style="font-size:38px;font-weight:800;color:var(--gn)">4.4★</div>
+          <div style="font-size:12px;color:var(--mg);margin-top:6px">120 reviews</div>
+          <div style="font-size:11px;color:var(--pri);margin-top:10px;font-style:italic;opacity:.6">Credible but thin volume</div>
+        </div>
+        <div class="card" style="padding:28px 24px;text-align:center">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--mg);text-transform:uppercase;margin-bottom:10px">Trustpilot</div>
+          <div style="font-size:38px;font-weight:800;color:var(--am)">3.7★</div>
+          <div style="font-size:12px;color:var(--mg);margin-top:6px">72 reviews</div>
+          <div style="font-size:11px;color:var(--pri);margin-top:10px;font-style:italic;opacity:.6">53% five-star, 39% one-star</div>
+        </div>
+        <div class="card" style="padding:28px 24px;text-align:center">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--mg);text-transform:uppercase;margin-bottom:10px">BBB</div>
+          <div style="font-size:38px;font-weight:800;color:var(--rd)">A+ / 1.5★</div>
+          <div style="font-size:12px;color:var(--mg);margin-top:6px">32 reviews</div>
+          <div style="font-size:11px;color:var(--pri);margin-top:10px;font-style:italic;opacity:.6">Accredited, but reviews devastating</div>
+        </div>
+      </div>
+      <div class="card" style="padding:24px 28px;flex:1;display:flex;flex-direction:column">
+        <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pri);text-transform:uppercase;margin-bottom:18px">Also Tracked — Limited or No Presence</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;flex:1;align-content:start">
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--rd);flex-shrink:0"></div><span style="font-weight:600">ComplaintsBoard:</span><span style="color:var(--mg)">1.6★ (31 reviews)</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--rd);flex-shrink:0"></div><span style="font-weight:600">US-Reviews:</span><span style="color:var(--mg)">1.4★ (10–17 reviews)</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--rd);flex-shrink:0"></div><span style="font-weight:600">PissedConsumer:</span><span style="color:var(--mg)">~2★ (0 published)</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--gn);flex-shrink:0"></div><span style="font-weight:600">Host Agency Reviews:</span><span style="color:var(--mg)">4.0+★ (414)</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--mg);flex-shrink:0"></div><span style="font-weight:600">ConsumerAffairs:</span><span style="color:var(--mg)">No presence</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--mg);flex-shrink:0"></div><span style="font-weight:600">Sitejabber:</span><span style="color:var(--mg)">No presence</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--mg);flex-shrink:0"></div><span style="font-weight:600">Reddit (r/cruise):</span><span style="color:var(--mg)">Zero mentions</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--mg);flex-shrink:0"></div><span style="font-weight:600">Cruise Critic:</span><span style="color:var(--mg)">Sparse / inactive</span></div>
+          <div style="display:flex;align-items:center;gap:8px;font-size:12px;padding:6px 0"><div style="width:8px;height:8px;border-radius:4px;background:var(--mg);flex-shrink:0"></div><span style="font-weight:600">Yelp:</span><span style="color:var(--mg)">~3 reviews (blocked)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: PAIN POINTS -->
+    <div class="slide sp">
+      <div class="sl">Avoya Self-Audit</div>
+      <div class="sh">Every competitor weakness also lives inside our walls</div>
+      <div class="ss">The five universal pain points from competitor 1-star reviews all appear in Avoya's own public reviews.</div>
+      <div class="sf" style="gap:8px">
+        <div class="card" style="padding:14px 18px;display:grid;grid-template-columns:200px 60px 1fr;align-items:center;gap:14px;flex:1"><div><div style="font-size:13px;font-weight:700">Post-booking abandonment</div><div style="font-size:10px;color:var(--mg);margin-top:2px">Very High · Critical</div></div><div style="font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--rd);text-transform:uppercase;text-align:center">Present ✓</div><div style="font-size:11.5px;color:var(--pri);opacity:.8;line-height:1.5">Agents vanish after payment. Corporate voicemail loops with no callback. No backup when agents are unavailable. Customers in crisis cannot reach any human.</div></div>
+        <div class="card" style="padding:14px 18px;display:grid;grid-template-columns:200px 60px 1fr;align-items:center;gap:14px;flex:1"><div><div style="font-size:13px;font-weight:700">Unfulfilled OBC / promo promises</div><div style="font-size:10px;color:var(--mg);margin-top:2px">High · High</div></div><div style="font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--rd);text-transform:uppercase;text-align:center">Present ✓</div><div style="font-size:11.5px;color:var(--pri);opacity:.8;line-height:1.5">Agents promise credits verbally that cruise lines later deny. Written proof ignored by both parties. One documented case: $500 OBC promised, never honored.</div></div>
+        <div class="card" style="padding:14px 18px;display:grid;grid-template-columns:200px 60px 1fr;align-items:center;gap:14px;flex:1"><div><div style="font-size:13px;font-weight:700">Booking errors & incompetence</div><div style="font-size:10px;color:var(--mg);margin-top:2px">High · High</div></div><div style="font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--rd);text-transform:uppercase;text-align:center">Present ✓</div><div style="font-size:11.5px;color:var(--pri);opacity:.8;line-height:1.5">Failed flight bookings, missed final payments causing auto-cancellation, unauthorized cancellations, and miscommunicated schedule changes causing $800–$20K in losses.</div></div>
+        <div class="card" style="padding:14px 18px;display:grid;grid-template-columns:200px 60px 1fr;align-items:center;gap:14px;flex:1"><div><div style="font-size:13px;font-weight:700">Aggressive lead-gen / spam</div><div style="font-size:10px;color:var(--mg);margin-top:2px">High · Moderate</div></div><div style="font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--rd);text-transform:uppercase;text-align:center">Present ✓</div><div style="font-size:11.5px;color:var(--pri);opacity:.8;line-height:1.5">Website requires personal info before showing prices. Multiple calls, texts, and emails within hours. Formal BBB complaints about inability to unsubscribe.</div></div>
+        <div class="card" style="padding:14px 18px;display:grid;grid-template-columns:200px 60px 1fr;align-items:center;gap:14px;flex:1"><div><div style="font-size:13px;font-weight:700">Punitive cancellation policies</div><div style="font-size:10px;color:var(--mg);margin-top:2px">Moderate · High</div></div><div style="font-size:9px;font-weight:700;letter-spacing:.5px;color:var(--rd);text-transform:uppercase;text-align:center">Present ✓</div><div style="font-size:11.5px;color:var(--pri);opacity:.8;line-height:1.5">Non-refundable deposits held even for medical emergencies including cancer diagnosis. Booking transfers to preferred agencies refused.</div></div>
+      </div>
+      <div style="background:var(--lrd);border:1px solid rgba(192,57,43,.12);border-radius:8px;padding:16px 20px;margin-top:12px">
+        <p style="font-size:12px;line-height:1.6;margin:0"><strong style="color:var(--rd)">Strategic implication:</strong> Avoya cannot message against these competitor weaknesses until it addresses them internally. Attacking competitors on post-booking abandonment while our own BBB shows the same complaint would invite public scrutiny.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: SAME SYMPTOMS -->
+    <div class="slide sp">
+      <div class="sl">Avoya Self-Audit</div>
+      <div class="sh">Same symptoms, different disease</div>
+      <div class="ss">Competitors' problems are institutional. Ours are agent-by-agent — harder to see, but easier to fix.</div>
+      <div class="g2">
+        <div class="card" style="padding:28px;display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--rd);text-transform:uppercase;margin-bottom:20px">Avoya-Only Negative Themes</div>
+          <div style="margin-bottom:22px"><div style="font-size:14px;font-weight:700;margin-bottom:6px">Aggressive marketing spam</div><p style="font-size:12px;color:var(--mg);line-height:1.65">Website requires personal info before showing prices. Triggers immediate multi-channel outreach that prospects describe as 'harassment' and 'stalking.' Generates negative reviews from people who never even become customers.</p></div>
+          <div style="margin-bottom:22px"><div style="font-size:14px;font-weight:700;margin-bottom:6px">Unauthorized agent actions</div><p style="font-size:12px;color:var(--mg);line-height:1.65">Agents transferring bookings to their own accounts, cancelling cruises, and removing travel insurance — all without customer knowledge or consent. The most alarming complaint category.</p></div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:700;margin-bottom:6px">No corporate safety net</div><p style="font-size:12px;color:var(--mg);line-height:1.65">When agents fail, customers reach voicemail loops. Corporate deflects to 'independently owned and operated' — functioning as a liability shield rather than a service structure.</p></div>
+        </div>
+        <div class="card" style="padding:28px;display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gn);text-transform:uppercase;margin-bottom:20px">The Silver Lining</div>
+          <div style="margin-bottom:22px"><div style="font-size:14px;font-weight:700;margin-bottom:6px">The model isn't broken — variance is</div><p style="font-size:12px;color:var(--mg);line-height:1.65">5-star and 1-star reviews describe the same company. The difference is entirely which agent the customer was assigned to. The ceiling is already proven — the challenge is raising the floor.</p></div>
+          <div style="margin-bottom:22px"><div style="font-size:14px;font-weight:700;margin-bottom:6px">Fixable at the agent level</div><p style="font-size:12px;color:var(--mg);line-height:1.65">Competitors need to restructure entire call centers. Avoya needs minimum SLAs, a backup system, and a quality floor. This is a tractable problem that doesn't require rebuilding the business model.</p></div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:700;margin-bottom:6px">Best agents already prove the model</div><p style="font-size:12px;color:var(--mg);line-height:1.65">50+ named agents generating fierce loyalty, multi-year relationships, and organic referrals on Google alone. The playbook for excellent service already exists — it just isn't systematic yet.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: GOOGLE REVIEWS -->
+    <div class="slide sp">
+      <div class="sl">Avoya Self-Audit</div>
+      <div class="sh">4.4 stars on Google — credible, but under-indexed</div>
+      <div class="sb"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;flex:1">
+        <div style="display:flex;flex-direction:column;gap:18px">
+          <div class="card" style="padding:28px;flex:1">
+            <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pri);text-transform:uppercase;margin-bottom:20px">Google Rating Comparison</div>
+            <div style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:700">CruisesOnly</span><span style="font-size:11.5px;color:var(--mg)">4.9★ · ~6,000 reviews</span></div><div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden"><div style="height:100%;width:98%;background:var(--mg);border-radius:6px"></div></div><div style="font-size:10px;color:var(--mg);margin-top:5px;font-style:italic">Likely solicitation-inflated</div></div>
+            <div style="margin-bottom:20px"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:700">CruCon</span><span style="font-size:11.5px;color:var(--mg)">4.7★ · ~1,183 reviews</span></div><div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden"><div style="height:100%;width:94%;background:var(--gn);border-radius:6px"></div></div><div style="font-size:10px;color:var(--mg);margin-top:5px;font-style:italic">Most organic distribution</div></div>
+            <div><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px;font-weight:700">Avoya Travel</span><span style="font-size:11.5px;color:var(--mg)">4.4★ · 120 reviews</span></div><div style="height:12px;background:var(--bg);border-radius:6px;overflow:hidden"><div style="height:100%;width:88%;background:var(--acc);border-radius:6px"></div></div><div style="font-size:10px;color:var(--mg);margin-top:5px;font-style:italic">Credible but thin</div></div>
+          </div>
+          <div style="background:var(--la);border:1px solid rgba(207,87,54,.12);border-radius:10px;padding:20px 24px">
+            <p style="font-size:12.5px;line-height:1.65;margin:0"><strong style="color:var(--acc)">Volume gap = biggest opportunity.</strong> At 120 reviews vs. CruCon's 1,183, Avoya is 10x under-represented where prospects form first impressions. A post-trip review solicitation program could close this in 6–12 months.</p>
+          </div>
+        </div>
+        <div class="card" style="padding:28px;display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pri);text-transform:uppercase;margin-bottom:20px">What Google Reviews Reveal</div>
+          <div style="margin-bottom:24px"><div style="font-size:14px;font-weight:700;color:var(--gn);margin-bottom:6px">83% Five-Star</div><p style="font-size:12px;color:var(--mg);line-height:1.65">50+ unique agent names. Multi-year loyalty stories. Customers describe better pricing than direct booking, complex group coordination, and agents who handle mobility and accessibility needs with care.</p></div>
+          <div style="margin-bottom:24px"><div style="font-size:14px;font-weight:700;color:var(--rd);margin-bottom:6px">13% One-Star</div><p style="font-size:12px;color:var(--mg);line-height:1.65">Same patterns as every platform: agent ghosting, aggressive calls, booking errors. One reviewer drove to 'headquarters' and found nothing but a PO Box.</p></div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:700;color:var(--gn);margin-bottom:6px">Near-Universal Owner Responses</div><p style="font-size:12px;color:var(--mg);line-height:1.65">Avoya responds to virtually every Google review with personalized, non-template replies. This is stronger reputation management than any competitor demonstrates on any platform.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 6: SOCIAL LANDSCAPE -->
+    <div class="slide sp">
+      <div class="sl">Social Media Landscape</div>
+      <div class="sh">Everyone is shouting into an empty room</div>
+      <div class="ss">120 posts scraped across Facebook & Instagram. Combined 470K+ followers. Total FB comments across 60 posts: approximately 26.</div>
+      <div class="g3m">
+        <div class="card" style="padding:20px 22px"><div style="font-size:14px;font-weight:700;margin-bottom:12px">CruisesOnly</div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Facebook: <strong style="color:var(--dk)">152K likes</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Instagram: <strong style="color:var(--dk)">2.9K / 408 posts</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Median FB engagement: <strong style="color:var(--dk)">3.5 reactions</strong></div><div style="font-size:11.5px;color:var(--rd);font-weight:600;margin-top:4px">70% with 0 comments</div></div>
+        <div class="card" style="padding:20px 22px"><div style="font-size:14px;font-weight:700;margin-bottom:12px">Cruises.com</div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Facebook: <strong style="color:var(--dk)">64K likes</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Instagram: <strong style="color:var(--dk)">4.9K / 629 posts</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Median FB engagement: <strong style="color:var(--dk)">4.0 reactions</strong></div><div style="font-size:11.5px;color:var(--rd);font-weight:600;margin-top:4px">60% with 0 comments</div></div>
+        <div style="background:var(--la);border:1px solid rgba(207,87,54,.18);border-radius:10px;padding:20px 22px"><div style="font-size:14px;font-weight:700;color:var(--acc);margin-bottom:12px">Avoya Travel</div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Facebook: <strong style="color:var(--dk)">223K likes</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Instagram: <strong style="color:var(--dk)">13K / 1,798 posts</strong></div><div style="font-size:11.5px;color:var(--mg);margin-bottom:4px">Median FB engagement: <strong style="color:var(--dk)">5.0 reactions</strong></div><div style="font-size:11.5px;color:var(--rd);font-weight:600;margin-top:4px">85% with 0 comments</div></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1">
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pri);text-transform:uppercase;margin-bottom:14px">Platform Presence</div>
+          <table class="tbl"><thead><tr><th style="text-align:left">Platform</th><th>CruCon</th><th>VTG</th><th>C.com</th><th>C.Only</th><th style="color:var(--acc);font-weight:700">Avoya</th></tr></thead>
+          <tbody>
+            <tr><td>Facebook</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn);font-weight:700">✓</td></tr>
+            <tr><td>Instagram</td><td style="color:var(--gn)">✓</td><td style="color:var(--lg)">—</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn);font-weight:700">✓</td></tr>
+            <tr><td>X / Twitter</td><td style="color:var(--gn)">✓</td><td style="color:var(--am)">⚠</td><td style="color:var(--am)">⚠</td><td style="color:var(--am)">⚠</td><td style="color:var(--am);font-weight:700">⚠</td></tr>
+            <tr><td>YouTube</td><td style="color:var(--lg)">—</td><td style="color:var(--lg)">—</td><td style="color:var(--lg)">—</td><td style="color:var(--am)">⚠</td><td style="color:var(--gn);font-weight:700">✓</td></tr>
+            <tr><td>LinkedIn</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn)">✓</td><td style="color:var(--lg)">—</td><td style="color:var(--gn)">✓</td><td style="color:var(--gn);font-weight:700">✓</td></tr>
+            <tr><td>TikTok</td><td style="color:var(--lg)">—</td><td style="color:var(--lg)">—</td><td style="color:var(--lg)">—</td><td style="color:var(--lg)">—</td><td style="color:var(--acc);font-weight:700">—*</td></tr>
+          </tbody></table>
+          <div style="font-size:9.5px;color:var(--mg);margin-top:10px">⚠ dormant · * 21K+ advisor-tagged TikTok posts exist</div>
+        </div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--pri);text-transform:uppercase;margin-bottom:14px">Key Finding</div>
+          <p style="font-size:12px;color:var(--mg);line-height:1.65;margin:0 0 12px">Social media in this industry is a broadcast channel with <strong style="color:var(--dk)">no audience participation</strong>. The first company to break this pattern faces zero incumbency from competitors.</p>
+          <p style="font-size:12px;color:var(--mg);line-height:1.65;margin:0 0 auto">VacationsToGo's near-total social absence is a strategic outlier — no Instagram, no YouTube, no TikTok, zero X posts, and no social links on their website.</p>
+          <div style="background:var(--lgn);border-radius:8px;padding:14px 16px;margin-top:14px"><p style="font-size:12px;margin:0;line-height:1.55"><strong style="color:var(--gn)">Avoya advantage:</strong> Largest follower base, most content volume, and an organic TikTok ecosystem from 2,200+ independent advisors.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 7: CONTENT STRATEGY -->
+    <div class="slide sp">
+      <div class="sl">Social Media Landscape</div>
+      <div class="sh">Competitors post deal circulars. Avoya posts like a travel magazine.</div>
+      <div class="ss">Content categorization based on 120 scraped posts across Facebook and Instagram.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;flex:1">
+        <div class="card" style="padding:24px;display:flex;flex-direction:column">
+          <div style="font-size:15px;font-weight:700;margin-bottom:3px">CruisesOnly</div>
+          <div style="font-size:11px;color:var(--mg);margin-bottom:20px">~65% promotional</div>
+          <div style="margin-bottom:20px">
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Deals / promos</div><div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Ship news</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Lifestyle</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Humor</div><div class="bar-track"><div class="bar-fill" style="width:8%;background:var(--mg)"></div></div></div>
+            <div><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Advisor content</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:transparent"></div></div></div>
+          </div>
+          <p style="font-size:11.5px;color:var(--mg);line-height:1.6;margin:auto 0 0">Checkmark-list promotions, '12 Days of Deals' rhyming couplets, $25 deposit urgency. Zero personality, zero agent visibility.</p>
+        </div>
+        <div class="card" style="padding:24px;display:flex;flex-direction:column">
+          <div style="font-size:15px;font-weight:700;margin-bottom:3px">Cruises.com</div>
+          <div style="font-size:11px;color:var(--mg);margin-bottom:20px">~45% promotional</div>
+          <div style="margin-bottom:20px">
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Deals / promos</div><div class="bar-track"><div class="bar-fill" style="width:70%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Lifestyle</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Humor / meme</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--mg)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Ship news</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--mg)"></div></div></div>
+            <div><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Advisor content</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:transparent"></div></div></div>
+          </div>
+          <p style="font-size:11.5px;color:var(--mg);line-height:1.6;margin:auto 0 0">More personality — meme captions outperform deals 5–10x. But deal posts still dominate. Same templates as CruisesOnly (shared parent company).</p>
+        </div>
+        <div style="background:var(--la);border:1px solid rgba(207,87,54,.18);border-radius:10px;padding:24px;display:flex;flex-direction:column">
+          <div style="font-size:15px;font-weight:700;color:var(--acc);margin-bottom:3px">Avoya Travel</div>
+          <div style="font-size:11px;color:var(--mg);margin-bottom:20px">~20% promotional</div>
+          <div style="margin-bottom:20px">
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Lifestyle / editorial</div><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--acc)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Deals / promos</div><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--acc)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Destination guides</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--acc)"></div></div></div>
+            <div style="margin-bottom:10px"><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Humor / relatable</div><div class="bar-track"><div class="bar-fill" style="width:22%;background:var(--acc)"></div></div></div>
+            <div><div style="font-size:10px;color:var(--mg);margin-bottom:4px">Advisor content</div><div class="bar-track"><div class="bar-fill" style="width:0%;background:transparent"></div></div></div>
+          </div>
+          <p style="font-size:11.5px;color:var(--pri);line-height:1.6;margin:auto 0 0">Editorial travel content. Tags Azamara, Explora, Silversea. Ship reviews, destination guides. Reads like a travel magazine. <strong>But advisor content is still 0%.</strong></p>
+        </div>
+      </div>
+      <div class="dark-box" style="margin-top:18px;padding:16px 24px;text-align:center"><p style="font-size:13px">Across 120 posts from 3 companies, <strong style="color:var(--acc)">not a single post featured a named advisor</strong>. The biggest content gap in the industry — and the highest-leverage move Avoya can make.</p></div>
+    </div>
+
+    <!-- SLIDE 8: 5-STAR REVERSE -->
+    <div class="slide sp">
+      <div class="sl">5-Star Reverse Analysis</div>
+      <div class="sh">What earns competitors 5 stars — and where they still fall short</div>
+      <div class="ss">5-star reviews analyzed across Trustpilot, BBB, Google, ConsumerAffairs, SiteJabber, TripAdvisor, and cruise forums.</div>
+      <div class="g2" style="margin-bottom:18px">
+        <div class="card" style="padding:24px 26px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:700;color:#5b7a99">CruCon</span><span style="font-size:10.5px;color:var(--mg);background:var(--bg);padding:4px 12px;border-radius:5px">4.7★ Google (1,183)</span></div><div style="font-size:13px;font-weight:700;margin-bottom:8px">Group booking model</div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Individual reservations folded into group rates unlock OBC and upgrades unavailable to direct bookers. Experienced cruisers have built multi-step workflows around transferring onboard bookings to CruCon.</p></div>
+        <div class="card" style="padding:24px 26px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:700;color:#6a8a5b">VacationsToGo</span><span style="font-size:10.5px;color:var(--mg);background:var(--bg);padding:4px 12px;border-radius:5px">A+ BBB · 42 years</span></div><div style="font-size:13px;font-weight:700;margin-bottom:8px">90-Day Ticker + institutional trust</div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Proprietary last-minute deal tool with no equivalent. Weekly newsletter widely regarded as the industry's most popular cruise email. Brand credibility built over four decades.</p></div>
+        <div class="card" style="padding:24px 26px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:700;color:#8a6a5b">Cruises.com</span><span style="font-size:10.5px;color:var(--mg);background:var(--bg);padding:4px 12px;border-radius:5px">4.0★ Trustpilot (536)</span></div><div style="font-size:13px;font-weight:700;margin-bottom:8px">75% five-star on Trustpilot</div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Highest concentration of top ratings on any independent platform. $25 minimum deposit creates lowest-friction entry. Rewards program earns specific mention as a retention driver.</p></div>
+        <div class="card" style="padding:24px 26px;display:flex;flex-direction:column"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:15px;font-weight:700;color:#7a5b8a">CruisesOnly</span><span style="font-size:10.5px;color:var(--mg);background:var(--bg);padding:4px 12px;border-radius:5px">4.9★ Google (~6K)</span></div><div style="font-size:13px;font-weight:700;margin-bottom:8px">Tiered loyalty program</div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Most formalized rewards system: Silver through Diamond tiers. 110% Best Price Guarantee + cash-back options of up to $2,000 create genuine switching costs for frequent cruisers.</p></div>
+      </div>
+      <div class="dark-box">
+        <div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--acc);text-transform:uppercase;margin-bottom:8px">Universal Truth Across All 5-Star Reviews</div>
+        <p style="font-size:13px"><strong style="color:var(--wh)">The agent IS the product</strong> — loyalty is to people, not brands. <strong style="color:var(--wh)">Savings must be tangible</strong> — specific dollar amounts, not vague promises. <strong style="color:var(--wh)">Loyalty is earned through repeated proof</strong> — 5-star reviewers are overwhelmingly 10+ year repeat customers.</p>
+      </div>
+    </div>
+
+    <!-- SLIDE 9: THE CONTRADICTION -->
+    <div class="slide sp">
+      <div class="sl">5-Star Reverse Analysis</div>
+      <div class="sh">The same things earn 5 stars and trigger 1 star</div>
+      <div class="sb"></div>
+      <div style="display:grid;grid-template-columns:1fr 40px 1fr;flex:1">
+        <div style="background:var(--lgn);border:1px solid rgba(58,138,106,.12);border-radius:10px;padding:28px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--gn);text-transform:uppercase;margin-bottom:22px">5-Star Customers Say</div>
+          <div class="quote" style="border-left:3px solid rgba(58,138,106,.25)">"They always give us several hundred dollars in onboard credit"</div>
+          <div class="quote" style="border-left:3px solid rgba(58,138,106,.25)">"Our agent was so helpful and responds quickly"</div>
+          <div class="quote" style="border-left:3px solid rgba(58,138,106,.25)">"I NEVER find anyone on a cruise who has paid less than I have"</div>
+          <div class="quote" style="border-left:3px solid rgba(58,138,106,.25);margin-bottom:0">"She has even returned our emails in the middle of the night"</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+          <div style="width:2px;flex:1;background:var(--lg)"></div>
+          <div style="background:var(--acc);color:var(--wh);font-weight:800;font-size:10px;padding:6px 9px;border-radius:5px;margin:8px 0;letter-spacing:1px">VS</div>
+          <div style="width:2px;flex:1;background:var(--lg)"></div>
+        </div>
+        <div style="background:var(--lrd);border:1px solid rgba(192,57,43,.12);border-radius:10px;padding:28px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:2px;color:var(--rd);text-transform:uppercase;margin-bottom:22px">1-Star Customers Say</div>
+          <div class="quote" style="border-left:3px solid rgba(192,57,43,.25)">"The $275 OBC I was promised — called over a dozen times, emailed 5 times, no response"</div>
+          <div class="quote" style="border-left:3px solid rgba(192,57,43,.25)">"Heard from her constantly before booking, then radio silence"</div>
+          <div class="quote" style="border-left:3px solid rgba(192,57,43,.25)">"They serve as nothing but a middle man, a roadblock to making changes"</div>
+          <div class="quote" style="border-left:3px solid rgba(192,57,43,.25);margin-bottom:0">"Your agent dropped the ball — she failed to book our airfare"</div>
+        </div>
+      </div>
+      <div class="dark-box" style="margin-top:18px;text-align:center"><p style="font-size:14px">This is an <strong style="color:var(--wh)">industry-wide execution gap</strong>, not a company-specific problem. Experience depends entirely on which agent you get. <strong style="color:var(--acc)">The agency that eliminates this lottery wins.</strong></p></div>
+    </div>
+
+    <!-- SLIDE 10: POSITIONING -->
+    <div class="slide sp">
+      <div class="sl">Unified Positioning</div>
+      <div class="sh">Four positioning opportunities — ranked by credibility</div>
+      <div class="sb"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:16px">
+        <div style="background:var(--lgn);border:1px solid rgba(58,138,106,.12);border-radius:10px;padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:1"><div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Lead with expertise and curation, not price</div><p style="font-size:12.5px;color:var(--pri);line-height:1.65;opacity:.8;margin:0">Avoya's social content already tags Silversea, Explora, Azamara. Google reviews cite agents handling complex itineraries and accessibility needs. No competitor's 5-star reviews mention luxury expertise. This is unoccupied territory we can claim immediately.</p></div><div class="tag" style="background:var(--gn)">CREDIBLE NOW</div></div>
+        <div style="background:var(--lgn);border:1px solid rgba(58,138,106,.12);border-radius:10px;padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:1"><div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Put advisors on camera — make the relationship visible</div><p style="font-size:12.5px;color:var(--pri);line-height:1.65;opacity:.8;margin:0">50+ named agents praised across Google, Trustpilot, and BBB. Zero competitors feature advisors in social content. The advisor-forward opportunity is the single biggest gap in the industry. Avoya's TikTok ecosystem (21K+ tagged posts) gives us a head start.</p></div><div class="tag" style="background:var(--gn)">CREDIBLE NOW</div></div>
+        <div style="background:var(--lam);border:1px solid rgba(212,136,15,.12);border-radius:10px;padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:1"><div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Guarantee everything in writing</div><p style="font-size:12.5px;color:var(--pri);line-height:1.65;opacity:.8;margin:0">The trust deficit centers on undelivered promises. Avoya could provide written confirmation of every perk — but unfulfilled OBC complaints in our own reviews must be resolved first. Messaging accountability while our BBB shows the opposite invites scrutiny.</p></div><div class="tag" style="background:var(--am)">FIX FIRST</div></div>
+        <div style="background:var(--lam);border:1px solid rgba(212,136,15,.12);border-radius:10px;padding:22px 28px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start;flex:1"><div><div style="font-size:15px;font-weight:700;margin-bottom:6px">Make post-booking service the hero of the brand</div><p style="font-size:12.5px;color:var(--pri);line-height:1.65;opacity:.8;margin:0">Both the #1 competitor weakness and the #1 Avoya weakness. Owning this message requires minimum response-time SLAs, a corporate backup system, and an agent quality floor. The payoff is enormous — but the foundation must exist first.</p></div><div class="tag" style="background:var(--am)">FIX FIRST</div></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 11: SIX MOVES -->
+    <div class="slide sp">
+      <div class="sl">Unified Positioning</div>
+      <div class="sh">Six moves, in order</div>
+      <div class="sb"></div>
+      <div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">01</span><span style="font-size:13px;font-weight:700">Establish an agent quality floor</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--rd);background:rgba(192,57,43,.08);padding:4px 12px;border-radius:4px">FIX</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Minimum response-time SLAs. Mandatory backup contact for every booking. A functioning corporate escalation path when agents fail. This addresses the root cause of 60%+ of all negative reviews across every platform.</p></div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">02</span><span style="font-size:13px;font-weight:700">Deploy a visible customer advocate</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--rd);background:rgba(192,57,43,.08);padding:4px 12px;border-radius:4px">FIX</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">A branded 'Avoya Customer Advocate' function separate from the agent network. When agents fail, someone picks up the phone. No competitor offers this — it would be an immediate, tangible differentiator.</p></div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">03</span><span style="font-size:13px;font-weight:700">Launch Google review solicitation</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--am);background:rgba(212,136,15,.08);padding:4px 12px;border-radius:4px">BUILD</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Post-trip email/SMS 3–5 days after cruise return. Goal: 500+ reviews in 12 months while maintaining 4.4+ rating. Transforms Google from a gap into a first-impression marketing asset.</p></div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">04</span><span style="font-size:13px;font-weight:700">Put advisors on social media</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--am);background:rgba(212,136,15,.08);padding:4px 12px;border-radius:4px">BUILD</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">'Meet Your Advisor' spotlights, agent Q&As, customer-agent success stories, day-in-the-life content. The biggest content gap in the industry. Start on Instagram and TikTok where Avoya already leads.</p></div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">05</span><span style="font-size:13px;font-weight:700">Fix lead-gen first impressions</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--rd);background:rgba(192,57,43,.08);padding:4px 12px;border-radius:4px">FIX</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Stop requiring personal info before showing prices. Implement opt-in contact preferences. Aggressive marketing generates negative reviews from people who never even become customers — poisoning the top of the funnel.</p></div>
+        <div class="card" style="padding:22px 24px;display:flex;flex-direction:column"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><div style="display:flex;align-items:center;gap:12px"><span style="font-size:22px;font-weight:800;color:var(--acc)">06</span><span style="font-size:13px;font-weight:700">Claim Reddit and TikTok first</span></div><span style="font-size:9px;font-weight:700;letter-spacing:1px;color:var(--am);background:rgba(212,136,15,.08);padding:4px 12px;border-radius:4px">BUILD</span></div><p style="font-size:12px;color:var(--mg);line-height:1.65;flex:1">Community manager monitoring r/cruise and r/cruises. Official TikTok account curating 21K+ advisor-tagged posts. First mover in both channels — every competitor has zero presence today.</p></div>
+      </div>
+    </div>
+
+    <!-- SLIDE 12: CLOSE -->
+    <div class="slide" style="justify-content:center;align-items:center;text-align:center;padding:60px 56px;background:linear-gradient(135deg,#3c4b55,#2a353d)">
+      <div style="font-size:12px;font-weight:700;letter-spacing:3.5px;color:var(--acc);text-transform:uppercase;margin-bottom:48px">Where We Stand</div>
+      <h1 style="font-size:36px;font-weight:800;color:var(--wh);line-height:1.25">Our Strengths Are Real.</h1>
+      <h1 style="font-size:36px;font-weight:800;color:var(--acc);line-height:1.25;margin-top:4px">Our Gaps Are Fixable.</h1>
+      <div style="width:56px;height:3px;background:var(--acc);margin:36px auto;border-radius:2px"></div>
+      <p style="font-size:15.5px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.8;margin:0 0 18px">Competitors win on price and personal rapport. They lose on follow-through. Avoya's best agents already deliver the experience competitors can't consistently provide — but agent variance means our public reputation includes the same failures we'd want to position against.</p>
+      <p style="font-size:15.5px;color:rgba(255,255,255,.65);max-width:560px;line-height:1.8;margin:0 0 48px">Two positioning pillars are ready to activate now. Two require operational fixes first. The research points clearly to what comes next.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:520px;width:100%">
+        <div style="background:rgba(207,87,54,.15);border:1px solid rgba(207,87,54,.27);border-radius:10px;padding:24px"><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--acc);text-transform:uppercase;margin-bottom:10px">Activate Now</div><div style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.6">Luxury expertise positioning and advisor-forward content</div></div>
+        <div style="background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:24px"><div style="font-size:10px;font-weight:700;letter-spacing:2px;color:var(--mg);text-transform:uppercase;margin-bottom:10px">Fix, Then Activate</div><div style="font-size:14px;color:rgba(255,255,255,.8);line-height:1.6">Post-booking service and guaranteed accountability</div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="bot-nav">
+  <button class="prev" id="prevBtn" onclick="go(cur-1)">← PREVIOUS</button>
+  <div class="dots" id="dots"></div>
+  <button class="next" id="nextBtn" onclick="go(cur+1)">NEXT →</button>
+</div>
+
+<script>
+const NAV=[{l:"COVER",s:[0]},{l:"SUMMARY",s:[1]},{l:"SELF-AUDIT",s:[2,3,4,5]},{l:"SOCIAL",s:[6,7]},{l:"5-STAR REVERSE",s:[8,9]},{l:"POSITIONING",s:[10,11]},{l:"CLOSE",s:[12]}];
+let cur=0;
+const slides=document.querySelectorAll('.slide');
+const tot=slides.length;
+
+// Build tabs
+const tabsEl=document.getElementById('tabs');
+NAV.forEach((n,i)=>{
+  const b=document.createElement('button');
+  b.textContent=n.l;
+  b.onclick=()=>go(n.s[0]);
+  tabsEl.appendChild(b);
+});
+
+// Build dots
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<tot;i++){
+  const d=document.createElement('span');
+  d.onclick=()=>go(i);
+  dotsEl.appendChild(d);
+}
+
+function getSec(i){return NAV.find(n=>n.s.includes(i))?.l||"";}
+
+function go(i){
+  cur=Math.max(0,Math.min(tot-1,i));
+  slides.forEach((s,j)=>{s.classList.toggle('active',j===cur)});
+  // Update tabs
+  const sec=getSec(cur);
+  tabsEl.querySelectorAll('button').forEach(b=>{b.classList.toggle('active',b.textContent===sec)});
+  // Update dots
+  dotsEl.querySelectorAll('span').forEach((d,j)=>{d.classList.toggle('active',j===cur)});
+  // Update counter
+  document.getElementById('counter').textContent=(cur+1)+' / '+tot;
+  // Update buttons
+  document.getElementById('prevBtn').disabled=cur===0;
+  document.getElementById('nextBtn').disabled=cur===tot-1;
+}
+
+// Keyboard navigation
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' ')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+
+go(0);
+</script>
+</body>
+</html>
